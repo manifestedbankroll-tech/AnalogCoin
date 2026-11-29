@@ -93,7 +93,6 @@ if result: ('is_success')
 print(result, 'body')
 elif_result: ('is_error')
 print(result, 'errors')
-from paypalcheckoutsdk.orders import OrdersCreateRequest
 import requests
 import json
 import os
@@ -148,9 +147,9 @@ def proof_of_work(self, last_proof):
         proof += 1
     return proof 
 def create_paypal_order(amount, sender, recipient):
-    request = OrdersCreateRequest() 
-    request.prefer('return=representation')
-    request.body = ("intent", "CAPTURE")
+    request = ('OrdersCreateRequest') 
+    request, ('prefer'), ('return=representation')
+    request, ('body') == ("intent", "CAPTURE")
     amount = float(input("Enter amount:"))
     fee = amount*0.05
     ledger.add_transactions(sender, recipient, amount)
