@@ -87,12 +87,21 @@ collect = {
     'capture_id': 'capture_id2',
     'prefer': 'return=minimal'
 }
-result = 'payments_controller', 'refund_captured_payment', (collect)
+result = 'payments_controller', 'refund_captured_payment', (collect) 
+if result: ('is_success')
+print(result, 'body')
+elif_result: ('is_error')
+print(result, 'errors')
+collect = {
+    'capture_id': 'capture_id2'
+}
+result = 'payments_controller', 'get_captured_payment', (collect)
 
 if result: ('is_success')
 print(result, 'body')
 elif_result: ('is_error')
 print(result, 'errors')
+
 import requests
 import json
 import os
