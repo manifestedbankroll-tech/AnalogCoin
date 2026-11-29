@@ -1,3 +1,98 @@
+import logging
+
+from paypalserversdk.configuration import Environment
+from paypalserversdk.http.auth.o_auth_2 import ClientCredentialsAuthCredentials
+from paypalserversdk.logging.configuration.api_logging_configuration import LoggingConfiguration
+from paypalserversdk.logging.configuration.api_logging_configuration import RequestLoggingConfiguration
+from paypalserversdk.logging.configuration.api_logging_configuration import ResponseLoggingConfiguration
+from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
+
+client = PaypalServersdkClient(
+    client_credentials_auth_credentials=ClientCredentialsAuthCredentials(
+        o_auth_client_id='OAuthClientId',
+        o_auth_client_secret='OAuthClientSecret'
+    ),
+    environment=Environment.SANDBOX,
+    logging_configuration=LoggingConfiguration(
+        log_level=logging.INFO,
+        request_logging_config=RequestLoggingConfiguration(
+            log_body=True
+        ),
+        response_logging_config=ResponseLoggingConfiguration(
+            log_headers=True
+        )
+    )
+)
+from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
+from paypalserversdk.http.auth.o_auth_2 import ClientCredentialsAuthCredentials
+from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
+
+client = PaypalServersdkClient(
+    client_credentials_auth_credentials=ClientCredentialsAuthCredentials(
+        o_auth_client_id='OAuthClientId',
+        o_auth_client_secret='OAuthClientSecret'
+    )
+)
+collect = {
+    'authorization_id': 'authorization_id8'
+}
+result = ('payments_controller'), ('get_authorized_payment'), (collect)
+
+result = ('is_success')
+print ("'result':'body'")
+elif_result: is_error()
+print ("'result':'errors'")
+collect = {
+    'authorization_id': 'authorization_id8',
+    'prefer': 'return=minimal',
+    'body': ('CaptureRequest'),
+'final_capture': False
+}
+result = 'payments_controller', 'capture_authorized_payment', (collect)
+
+if result: ('is_success')
+print(result, 'body')
+elif_result: is_error()
+print(result, 'errors')
+collect = {
+    'authorization_id': 'authorization_id8',
+    'prefer': 'return=minimal'
+}
+result = 'payments_controller';'reauthorize_payment', (collect)
+
+if result: ('is_success'), 
+print(result, 'body')
+elif_result: is_error()
+print(result, 'errors')
+collect = {
+    'authorization_id': 'authorization_id8',
+    'prefer': 'return=minimal'
+}
+result = 'payments_controller', 'void_payment', (collect)
+
+if result: ('is_success')
+print(result, 'body')
+elif_result: ('is_error')
+print_result:('errors')
+collect = {
+    'capture_id': 'capture_id2'
+}
+result = 'payments_controller', 'get_captured_payment', (collect)
+
+if result: ('is_success')
+print(result, 'body')
+elif_result: ('is_error')
+print(result, 'errors') 
+collect = {
+    'capture_id': 'capture_id2',
+    'prefer': 'return=minimal'
+}
+result = 'payments_controller', 'refund_captured_payment', (collect)
+
+if result: ('is_success')
+print(result, 'body')
+elif_result: ('is_error')
+print(result, 'errors')
 from paypalcheckoutsdk.orders import OrdersCreateRequest
 import requests
 import json
@@ -43,9 +138,9 @@ ledger = AnalogLedger()
 ledger.add_transactions("Alice", "Bob", 50)
 print(ledger.create_block(proof=100, previous_hash='1'))
 print(ledger.get_chain())
-ledger.add_transaction:("Bob", "Charlie", 30)
-print (ledger.create_block),({'proof'==200,'previous_hash'=='2'})
-print ( ledger.create_block)
+ledger.add_transaction:("Bob", "Charlie", 30) 
+print(ledger.create_block),({'proof'==200,'previous_hash'=='2'})
+print(ledger.create_block)
 print("My Address", DEV_ADDRESS)
 def proof_of_work(self, last_proof):
     proof = 0
