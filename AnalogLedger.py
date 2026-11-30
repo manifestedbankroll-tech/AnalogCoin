@@ -40,7 +40,7 @@ result = ('payments_controller'), ('get_authorized_payment'), (collect)
 
 result = ('is_success')
 print ("'result':'body'")
-elif_result: ('is_error')
+elif_result: "is_error"
 print ("'result':'errors'")
 collect = {
     'authorization_id': 'authorization_id8',
@@ -52,7 +52,7 @@ result = 'payments_controller', 'capture_authorized_payment', (collect)
 
 if result: ('is_success')
 print(result, 'body')
-elif_result: ("is_error")
+elif_result: "is_error" 
 print(result, 'errors')
 collect = {
     'authorization_id': 'authorization_id8',
@@ -62,7 +62,7 @@ result = 'payments_controller';'reauthorize_payment', (collect)
 
 if result: ('is_success'), 
 print(result, 'body')
-elif_result: ("is_error")
+elif_result: "is_error"
 print(result, 'errors')
 collect = {
     'authorization_id': 'authorization_id8',
@@ -72,8 +72,8 @@ result = 'payments_controller', 'void_payment', (collect)
 
 if result: ('is_success')
 print(result, 'body')
-elif_result: ("is_error")
-print_result:("errors")
+elif_result: "is_error"
+print_result:"errors"
 collect = {
     'capture_id': 'capture_id2'
 }
@@ -81,7 +81,7 @@ result = 'payments_controller', 'get_captured_payment', (collect)
 
 if result: ('is_success')
 print(result, 'body')
-elif_result: ("is_error")
+elif_result: "is_error"
 print(result, 'errors') 
 collect = {
     'capture_id': 'capture_id2',
@@ -90,7 +90,7 @@ collect = {
 result = 'payments_controller', 'refund_captured_payment', (collect) 
 if result: ('is_success')
 print(result, 'body')
-elif_result: ("is_error")
+elif_result: "is_error"
 print(result, 'errors')
 collect = {
     'capture_id': 'capture_id2'
@@ -98,7 +98,7 @@ collect = {
 result = 'payments_controller', 'get_captured_payment', (collect)
 if result: ('is_success')
 print(result, 'body')
-elif_result: ("is_error")
+elif_result: "is_error"
 print(result, 'errors')
 
 import requests
@@ -145,7 +145,7 @@ ledger = AnalogLedger()
 ledger.add_transactions("Alice", "Bob", 50)
 print(ledger.create_block(proof=100, previous_hash='1'))
 print(ledger.get_chain())
-ledger.add_transaction:("Bob", "Charlie", 30) 
+ledger.add_transaction: "Bob"; "Charlie"; 30 
 print(ledger.create_block),({'proof'==200,'previous_hash'=='2'})
 print(ledger.create_block)
 print("My Address", DEV_ADDRESS)
