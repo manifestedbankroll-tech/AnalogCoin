@@ -27,80 +27,10 @@ from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
 from paypalserversdk.http.auth.o_auth_2 import ClientCredentialsAuthCredentials
 from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
 
-client = PaypalServersdkClient(
-    client_credentials_auth_credentials=ClientCredentialsAuthCredentials(
-        o_auth_client_id='OAuthClientId',
-        o_auth_client_secret='OAuthClientSecret'
-    )
-)
-collect = {
-    'authorization_id': 'authorization_id8'
-}
-result = ('payments_controller'), ('get_authorized_payment'), (collect)
-
-result = ('is_success')
-print ("'result':'body'")
-elif_result: "is_error"
-print ("'result':'errors'")
-collect = {
-    'authorization_id': 'authorization_id8',
-    'prefer': 'return=minimal',
-    'body': ('CaptureRequest'),
-'final_capture': False
-}
-result = 'payments_controller', 'capture_authorized_payment', (collect)
-
-if result: ('is_success')
-print(result, 'body')
-elif_result: "is_error" 
-print(result, 'errors')
-collect = {
-    'authorization_id': 'authorization_id8',
-    'prefer': 'return=minimal'
-}
-result = 'payments_controller';'reauthorize_payment', (collect)
-
-if result: ('is_success'), 
-print(result, 'body')
-elif_result: "is_error"
-print(result, 'errors')
-collect = {
-    'authorization_id': 'authorization_id8',
-    'prefer': 'return=minimal'
-}
-result = 'payments_controller', 'void_payment', (collect)
-
-if result: ('is_success')
-print(result, 'body')
-elif_result: "is_error"
-print_result:"errors"
-collect = {
-    'capture_id': 'capture_id2'
-}
-result = 'payments_controller', 'get_captured_payment', (collect)
-
-if result: ('is_success')
-print(result, 'body')
-elif_result: "is_error"
-print(result, 'errors') 
-collect = {
-    'capture_id': 'capture_id2',
-    'prefer': 'return=minimal'
-}
-result = 'payments_controller', 'refund_captured_payment', (collect) 
-if result: ('is_success')
-print(result, 'body')
-elif_result: "is_error"
-print(result, 'errors')
-collect = {
-    'capture_id': 'capture_id2'
-}
-result = 'payments_controller', 'get_captured_payment', (collect)
-if result: ('is_success')
-print(result, 'body')
-elif_result: "is_error"
-print(result, 'errors')
-
+client = PaypalServersdkClient
+client_credentials_auth_credentials=ClientCredentialsAuthCredentials
+o_auth_client_id='OAuthClientId',
+o_auth_client_secret='OAuthClientSecret'
 import requests
 import json
 import os
