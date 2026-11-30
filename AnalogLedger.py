@@ -8,8 +8,6 @@ from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
 from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
 from paypalserversdk.http.auth.o_auth_2 import ClientCredentialsAuthCredentials
 from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
-client = PaypalServersdkClient
-client_credentials_auth_credentials=ClientCredentialsAuthCredentials
 import requests
 import json
 import os
