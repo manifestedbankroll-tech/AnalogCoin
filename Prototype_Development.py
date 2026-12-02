@@ -1,11 +1,9 @@
-#Prototype Core: Signal Transmission Test
-#Testing Parameters: Signal Latency and Error Rate
-#Test Procedure: Inject Analog Signal and Measure Output
-Latency=10 
-Error_rate=0.01
-def simulate_signal(signal):
-    print(f"Simulating signal: {signal}")
-simulate_signal(1)
-sig_valid = True 
-if sig_valid: 
-    print("Transmission successful")
+from Flask import Flask, request, jsonify
+app=Flask(__name__)
+@app.route ("/", methods=["POST"])  
+def webhook(): 
+    data=request.get_json() 
+    return jsonify({'status':'success'}), 200
+if__name__==__main__ 
+app.run() 
+
