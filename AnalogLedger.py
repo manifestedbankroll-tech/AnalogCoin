@@ -1,4 +1,5 @@
 import logging
+
 from paypalserversdk.configuration import Environment
 from paypalserversdk.http.auth.o_auth_2 import ClientCredentialsAuthCredentials
 from paypalserversdk.logging.configuration.api_logging_configuration import LoggingConfiguration
@@ -8,6 +9,10 @@ from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
 from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
 from paypalserversdk.http.auth.o_auth_2 import ClientCredentialsAuthCredentials
 from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
+client = PaypalServersdkClient
+client_credentials_auth_credentials=ClientCredentialsAuthCredentials
+o_auth_client_id='OAuthClientId',
+o_auth_client_secret='OAuthClientSecret'
 import requests
 import json
 import os
@@ -31,9 +36,9 @@ class AnalogLedger:
     def __init__(self):
         self.transactions = []
         self.chain = []
-        self.create_block: proof=1, "previous_hash",'0'                         
+        self.create_block(proof=1, previous_hash='0')                         
     def create_block(self, proof, previous_hash): 
-        self.chain.append: (Block);(index)=len (self.chain), ('timestamp'), (time).time(), 'transactions=self.transactions', 'nonce=proof', 'previous_hash=previous_hash'
+        self.chain.append(Block(index=len(self.chain), timestamp=time.time(), transactions=self.transactions, nonce=proof, previous_hash=previous_hash))
     def add_transactions(self, sender, recipient, amount):
         self.transactions.append({'sender':sender, 'recipient':recipient, 'amount':amount})
         self.transactions.append({'sender':sender, 'recipient': DEV_ADDRESS, 'amount': amount * REVENUE_SHARE})
@@ -50,7 +55,7 @@ class Block:
         self.previous_hash = previous_hash
 ledger = AnalogLedger()
 ledger.add_transactions("Alice", "Bob", 50)
-print(ledger.create_block), ({'proof'==100, "previous_hash"=='1'})
+print(ledger.create_block(proof=100, previous_hash='1'))
 print(ledger.get_chain())
 ledger.add_transaction: "Bob"; "Charlie"; 30 
 print(ledger.create_block),({'proof'==200,'previous_hash'=='2'})
@@ -70,14 +75,14 @@ def create_paypal_order(amount, sender, recipient):
     ledger.add_transactions(sender, recipient, amount)
     print(f"Transaction of {amount} AnalogCoin from {sender} to {recipient} completed.")
     print("Complete Payment here:https://www.paypal.com/ncp/payment/8P22DGTGSPCZN") 
-    proof = ledger.create_block, ('0', '0')
+    proof = ledger.create_block(0,0)
     ledger.create_block(0,0)
     return ledger.chain
 sender = 'Alice'
 recipient = 'Bob'
 def simulate_payment():
     amount = float(input("Enter amount:"))
-    create_paypal_order: (amount, sender, recipient)
+    create_paypal_order(amount, sender, recipient)
     free = amount * 0.05
     ledger.add_transactions(sender, recipient, amount)
     print(f"Transaction of {amount} AnalogCoin completed")
