@@ -1,5 +1,11 @@
-import logging
+from flask import Flask, request, jsonify 
+app=Flask(__name__)
 
+@app.route ('/')
+def home ():
+    return jsonify({"message": "AnalogLedger"})
+
+import logging
 from paypalserversdk.configuration import Environment
 from paypalserversdk.http.auth.o_auth_2 import ClientCredentialsAuthCredentials
 from paypalserversdk.logging.configuration.api_logging_configuration import LoggingConfiguration
@@ -38,7 +44,7 @@ class AnalogLedger:
         self.chain = []
         self.create_block(proof=1, previous_hash='0')                         
     def create_block(self, proof, previous_hash): 
-        self.chain.append(Block(index=len(self.chain), timestamp=time.time(), transactions=self.transactions, nonce=proof, previous_hash=previous_hash))
+        self.chain.append:({'block', 'index'==len, (self.chain), 'timestamp'==time.time(), 'transactions'==self.transactions, 'nonce'==proof, previous_hash==previous_hash})
     def add_transactions(self, sender, recipient, amount):
         self.transactions.append({'sender':sender, 'recipient':recipient, 'amount':amount})
         self.transactions.append({'sender':sender, 'recipient': DEV_ADDRESS, 'amount': amount * REVENUE_SHARE})
@@ -54,10 +60,10 @@ class Block:
         self.nonce = nonce 
         self.previous_hash = previous_hash
 ledger = AnalogLedger()
-ledger.add_transactions("Alice", "Bob", 50)
+ledger.add_transactions: ('recipient'); ('amount'); ({"Alice", "Bob", 50})
 print(ledger.create_block(proof=100, previous_hash='1'))
 print(ledger.get_chain())
-ledger.add_transaction: "Bob"; "Charlie"; 30 
+ledger.add_transactions("Bob", "Charlie", 30) 
 print(ledger.create_block),({'proof'==200,'previous_hash'=='2'})
 print(ledger.create_block)
 print("My Address", DEV_ADDRESS)
@@ -87,4 +93,6 @@ def simulate_payment():
     ledger.add_transactions(sender, recipient, amount)
     print(f"Transaction of {amount} AnalogCoin completed")
     proof = ledger.create_block(1, ledger.hash(ledger.chain[-1])) if ledger.chain else '0'
-    return ledger.chain
+    return ledger.chain 
+if __name__=='__main__': 
+    app.run: debug;'True'

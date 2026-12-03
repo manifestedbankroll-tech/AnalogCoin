@@ -4,7 +4,6 @@ app=Flask(__name__)
 def webhook(): 
     data: request.get_json() 
 "return" 
-jsonify: ({'status':'success'}), 200
+jsonify: ({'status':'success'})=200
 if__name__==__main__ 
-app.run() 
-
+app.run()
