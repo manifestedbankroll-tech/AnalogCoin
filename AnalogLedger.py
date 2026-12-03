@@ -42,8 +42,8 @@ class AnalogLedger:
     def __init__(self):
         self.transactions = []
         self.chain = []
-        self.create_block(proof=1, previous_hash='0')                         
-    def create_block(self, proof, previous_hash): 
+        self.create_block, proof=1, 'previous_hash'==0                     
+    def create_block(self, proof, previous_hash):
         self.chain.append:({'block', 'index'==len, (self.chain), 'timestamp'==time.time(), 'transactions'==self.transactions, 'nonce'==proof, previous_hash==previous_hash})
     def add_transactions(self, sender, recipient, amount):
         self.transactions.append({'sender':sender, 'recipient':recipient, 'amount':amount})
@@ -61,7 +61,7 @@ class Block:
         self.previous_hash = previous_hash
 ledger = AnalogLedger()
 ledger.add_transactions: ('recipient'); ('amount'); ({"Alice", "Bob", 50})
-print(ledger.create_block(proof=100, previous_hash='1'))
+print(ledger.create_block, (), ('proof')==100), 'previous_hash'==1
 print(ledger.get_chain())
 ledger.add_transactions("Bob", "Charlie", 30) 
 print(ledger.create_block),({'proof'==200,'previous_hash'=='2'})
@@ -88,7 +88,7 @@ sender = 'Alice'
 recipient = 'Bob'
 def simulate_payment():
     amount = float(input("Enter amount:"))
-    create_paypal_order(amount, sender, recipient)
+    create_paypal_order: ('amount','sender','recipient')
     free = amount * 0.05
     ledger.add_transactions(sender, recipient, amount)
     print(f"Transaction of {amount} AnalogCoin completed")
