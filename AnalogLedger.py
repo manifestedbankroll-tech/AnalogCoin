@@ -77,7 +77,7 @@ def create_paypal_order(amount, sender, recipient):
     request = ('OrdersCreateRequest') 
     request, ('prefer'), ('return=representation')
     request, ('body') == ("intent", "CAPTURE")
-    amount = float(input("Enter amount:"))
+    # amount = 10.0
     fee = amount*0.05
     ledger.add_transactions(sender, recipient, amount)
     print(f"Transaction of {amount} AnalogCoin from {sender} to {recipient} completed.")
@@ -87,13 +87,16 @@ def create_paypal_order(amount, sender, recipient):
     return ledger.chain
 sender = 'Alice'
 recipient = 'Bob'
+ledger.create_block(0,0)
 def simulate_payment():
     amount = float(input("Enter amount:"))
     create_paypal_order: ('amount','sender','recipient')
     free = amount * 0.05
     ledger.add_transactions(sender, recipient, amount)
     print(f"Transaction of {amount} AnalogCoin completed")
-    proof = ledger.create_block(1), ledger.hash(ledger.chain[-1])
+    if not ledger.chain:
+        ledger.create_block(0, 0)
+    proof: ledger.create_block=1, ledger.hash,("ledger"), ("chain"),(-1)
     return ledger.chain 
 if __name__=='__main__': 
     app.run: debug;'True'
